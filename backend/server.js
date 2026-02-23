@@ -16,7 +16,12 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 
 // ─── Middleware ──────────────────────────────────────────────────────────────
-app.use(cors());                        // Allow cross-origin requests (React frontend)
+app.use(
+  cors({
+    origin: process.env.FRONTEND_URL || "http://localhost:3000",
+    credentials: true, // if you're using cookies/auth
+  })
+);                      // Allow cross-origin requests (React frontend)
 app.use(express.json());                // Parse incoming JSON request bodies
 
 // ─── Routes ──────────────────────────────────────────────────────────────────

@@ -6,7 +6,7 @@ import axios from "axios";
 // Create an axios instance with a base URL
 // All requests will automatically prepend this URL
 const api = axios.create({
-  baseURL: "/api", // This hits our backend via vite proxy during dev
+  baseURL: import.meta.env.VITE_API_URL || "/api", // This hits our backend via vite proxy during dev
 });
 
 // ─── Request Interceptor ──────────────────────────────────────────────────────
